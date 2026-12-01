@@ -4,3 +4,5 @@ Buat repository baru pakkom-ljk-pro, upload index.html dan sw.js ke root, aktifk
 Scan Massal menerima foto dan PDF (satu LJK per halaman). PDF.js 4.10.38 dimuat dari CDN jsDelivr; internet diperlukan untuk PDF, tidak dijamin offline. Foto, antrean IndexedDB dan rekap lokal tidak memerlukan server. Format nama file 9F-01.jpg atau PDF satu halaman; PDF multi halaman menggunakan kelas default dan urutan yang dikonfirmasi atau input manual. Pilih file, metode identitas, mulai, periksa hasil, simpan semua valid. Jeda berlaku setelah item berjalan selesai. Antrean terpisah dari versi publik. Backup rekap lama dapat direstore, tetapi mengganti rekap Pro.
 
 Status: prototipe pengembangan, pemeriksaan sintaks saja. Uji perangkat, PDF, deteksi dan penyimpanan sebelum penggunaan nyata. PDF gagal saat CDN tidak tersedia; pilih gambar sebagai alternatif. Jangan gunakan data siswa asli untuk pengujian awal.
+
+Hotfix 1: inisialisasi halaman dipindahkan setelah deklarasi kamera dan binding antrean.
