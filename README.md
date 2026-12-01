@@ -8,3 +8,6 @@ Status: prototipe pengembangan, pemeriksaan sintaks saja. Uji perangkat, PDF, de
 Hotfix 1: inisialisasi halaman dipindahkan setelah deklarasi kamera dan binding antrean.
 
 V1.1: Database Siswa, impor XLSX (sheet pertama) / CSV, template dan ekspor, pencocokan kelas/absen, filter belum scan, backup biodata. NIS opsional; gunakan format teks untuk nol awal. Impor XLSX memerlukan browser modern dengan DecompressionStream; CSV alternatif.
+
+## V1.2 Burgundy
+Tema burgundy, dashboard ujian aktif dan statistik database siswa. Mesin scanner dan namespace penyimpanan V1.1 dipertahankan. Tombol PDF membuka antrean impor yang sama dengan Scan Massal.
