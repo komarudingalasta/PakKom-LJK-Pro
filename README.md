@@ -39,3 +39,9 @@ Verifikasi hanya ganda; arsiran tipis mengikuti ambang sensitivitas. Antrean oto
 - Cek ukuran media (estimasi antrean) dan penggunaan origin jika browser mendukung. Origin dapat mencakup aplikasi lain di domain yang sama.
 - Pembersihan foto per ujian atau semua ujian memerlukan konfirmasi. Backup JSON mendukung foto opsional. Jangan hapus data situs browser.
 - Pengujian: sintaks JS dan service worker serta integritas ZIP; belum diuji pada HP, IndexedDB nyata, restore, atau PDF 36 halaman. Penghematan aktual belum diukur.
+
+## V1.7.3 Re-Correction & Storage Manager
+- Rekap > Koreksi ulang: edit jawaban, skor, identitas dan esai; ujian tetap sama. Jawaban lengkap dan kunci diperlukan untuk kalkulasi.
+- Pengaturan penyimpanan: bersihkan data aman, hapus antrean/PDF, hapus salinan koreksi jika foto bersih dan koordinat tersedia, hitung ulang PG per ujian.
+- Hasil baru menyimpan satu foto bersih (Hemat terkompresi, Lengkap resolusi pemindaian, Minimal tanpa foto); anotasi dibuat saat dibuka. Foto lama tanpa koordinat dipertahankan. Backup dahulu.
+- Belum ada deteksi ulang dari rekap, reset total, atau migrasi otomatis foto lama. Pengujian sintaks saja; uji perangkat diperlukan.
