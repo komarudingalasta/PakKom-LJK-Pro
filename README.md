@@ -11,3 +11,6 @@ V1.1: Database Siswa, impor XLSX (sheet pertama) / CSV, template dan ekspor, pen
 
 ## V1.2 Burgundy
 Tema burgundy, dashboard ujian aktif dan statistik database siswa. Mesin scanner dan namespace penyimpanan V1.1 dipertahankan. Tombol PDF membuka antrean impor yang sama dengan Scan Massal.
+
+## V1.3 Burgundy Turbo
+Mengadopsi searchArea V2.9: pencarian 800/1100 px, sampel lingkaran, Web Worker dengan fallback sinkron. Pembacaan otomatis tetap memakai validasi alignment dan verifikasi Pro. Antrean menunggu Promise deteksi sebelum snapshot. PDF yang sama digunakan kembali selama batch, lalu ditutup. Preview kamera 360 px, interval 550 ms, resolusi ideal kamera 1280x720. Timer mencakup deteksi dan pembacaan, bukan waktu memilih foto. Batalkan/atur manual tersedia selama worker berjalan; fallback sinkron dapat memblokir UI. Namespace data tetap. Uji kamera, PDF, akurasi dan kecepatan pada HP sebelum produksi.
