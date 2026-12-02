@@ -24,3 +24,6 @@ Deteksi PG langsung pada empat orientasi tanpa memaksa portrait. Penyaringan geo
 - Unduh template dan kunci. Backup mencakup konfigurasi ujian. Konfigurasi aktif lama dimigrasikan; kunci ujian historis yang sudah tidak tersimpan tidak dapat dipulihkan.
 - Selesaikan/hapus antrean sebelum berpindah ujian. Nilai lama tidak dihitung ulang otomatis. Mesin deteksi tidak berubah.
 - Arsip, hapus ujian dan hitung ulang nilai belum tersedia.
+
+## V1.7 Smart Correction
+Verifikasi hanya ganda; arsiran tipis mengikuti ambang sensitivitas. Antrean otomatis menyimpan hasil valid jika opsi aktif. Identitas belum lengkap, duplikat dan batas tidak valid tetap perlu ditangani. Pindai ulang gagal untuk item dengan halaman tersedia. Mesin deteksi tidak diubah.
