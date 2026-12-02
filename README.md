@@ -14,3 +14,6 @@ Tema burgundy, dashboard ujian aktif dan statistik database siswa. Mesin scanner
 
 ## V1.4 Smart Detection
 Basis V1.2 Burgundy. Foto halaman landscape diputar ke portrait sebelum pencarian; orientasi akhir tetap ditentukan pola PG. Pencarian 800 px / 18 garis lalu 1100 px / 28 garis jika gagal; sampel pola sebelum validasi penuh. PDF dirender berlatar putih. Decoder foto bersama dengan orientasi EXIF bila didukung. Auto Capture mencoba ImageCapture.takePhoto dan fokus kontinu jika didukung; fallback frame video. Ambang ketajaman dan waktu stabil dinaikkan. Batas manual awal mengikuti perkiraan posisi PG pada halaman utuh. Data lokal tidak diubah. Pemeriksaan sintaks saja; uji PDF asli, foto, kamera dan kecepatan pada perangkat sebelum penggunaan.
+
+## V1.5 Focus Scanner
+Deteksi PG langsung pada empat orientasi tanpa memaksa portrait. Penyaringan geometri dan pola bulatan diperketat; penilaian orientasi diperkuat. Pengujian PDF masih parsial; jangan gunakan nilai tanpa memeriksa keselarasan.
