@@ -17,3 +17,10 @@ Basis V1.2 Burgundy. Foto halaman landscape diputar ke portrait sebelum pencaria
 
 ## V1.5 Focus Scanner
 Deteksi PG langsung pada empat orientasi tanpa memaksa portrait. Penyaringan geometri dan pola bulatan diperketat; penilaian orientasi diperkuat. Pengujian PDF masih parsial; jangan gunakan nilai tanpa memeriksa keselarasan.
+
+## V1.6 Exam Manager
+- Menu Ujian: buat, pilih, duplikasi pengaturan. Nama unik dan tidak dapat diubah setelah disimpan; rekap lama tetap berdasarkan nama ujian.
+- Import XLSX/CSV (No. Soal, Kunci, Benar, Salah, Kosong); nomor berurutan 1–50, A–D. Bobot opsional. Simpan setelah import.
+- Unduh template dan kunci. Backup mencakup konfigurasi ujian. Konfigurasi aktif lama dimigrasikan; kunci ujian historis yang sudah tidak tersimpan tidak dapat dipulihkan.
+- Selesaikan/hapus antrean sebelum berpindah ujian. Nilai lama tidak dihitung ulang otomatis. Mesin deteksi tidak berubah.
+- Arsip, hapus ujian dan hitung ulang nilai belum tersedia.
