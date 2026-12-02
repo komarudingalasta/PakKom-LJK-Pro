@@ -31,3 +31,11 @@ Deteksi PG langsung pada empat orientasi tanpa memaksa portrait. Penyaringan geo
 
 ## V1.7 Smart Correction
 Verifikasi hanya ganda; arsiran tipis mengikuti ambang sensitivitas. Antrean otomatis menyimpan hasil valid jika opsi aktif. Identitas belum lengkap, duplikat dan batas tidak valid tetap perlu ditangani. Pindai ulang gagal untuk item dengan halaman tersedia. Mesin deteksi tidak diubah.
+
+## V1.7.2 Storage Optimization
+- Ujian > Pengelolaan penyimpanan: Hemat (default), Lengkap, Minimal. Mode berlaku untuk hasil baru; foto lama tidak otomatis dihapus.
+- Foto arsip maksimum 1600 px, JPEG 75%; resolusi deteksi tidak berubah. Foto sementara untuk review tetap resolusi awal agar koordinat tidak bergeser.
+- Item antrean tersimpan melepaskan file dan gambar sementara; PDF tetap diperlukan selama ada halaman belum tersimpan. Antrean lama dibersihkan saat dimuat.
+- Cek ukuran media (estimasi antrean) dan penggunaan origin jika browser mendukung. Origin dapat mencakup aplikasi lain di domain yang sama.
+- Pembersihan foto per ujian atau semua ujian memerlukan konfirmasi. Backup JSON mendukung foto opsional. Jangan hapus data situs browser.
+- Pengujian: sintaks JS dan service worker serta integritas ZIP; belum diuji pada HP, IndexedDB nyata, restore, atau PDF 36 halaman. Penghematan aktual belum diukur.
