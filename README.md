@@ -1,3 +1,7 @@
+# V1.7.1 Auto Rotation Fix
+
+Orientasi kotak PG dibandingkan pada dua arah sisi panjang berdasarkan cincin dan tinta nomor. Foto dan koordinat diputar bersama sebelum pembacaan. Jika selisih skor kecil, masuk penyesuaian manual; antrean tidak menyimpan hasil tersebut otomatis. Foto hasil koreksi mengikuti orientasi baru. Ambang heuristik belum divalidasi pada perangkat atau PDF asli.
+
 # PakKom LJK Scanner Pro V1.1 (development)
 Buat repository baru pakkom-ljk-pro, upload index.html dan sw.js ke root, aktifkan Pages dari main / root. Jangan timpa repository publik lama. GitHub Pages publik bukan akses pribadi.
 
