@@ -1,3 +1,7 @@
+# V1.8 — Adaptive Professional Edition
+
+Adaptive OMR dari Free V3.0.1, verifikasi kosong/ganda/meragukan, pilihan foto langsung. Antrean lama dengan jawaban kosong tanpa alasan perlu diperiksa ulang. Database tidak dimigrasikan. Backup sebelum update. Belum diuji di perangkat nyata.
+
 # V1.7.5 — Photo Availability Hotfix
 Rekap memeriksa blob IndexedDB aktual. Foto dan scan ulang foto lama disembunyikan jika tidak tersedia. Ganti foto & scan tetap tersedia melalui Koreksi ulang. Hapus foto asli kini benar-benar menghapus foto asli meskipun tidak ada foto koreksi. Backup dahulu.
 
