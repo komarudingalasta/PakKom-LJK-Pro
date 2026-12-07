@@ -1,3 +1,7 @@
+# V1.8.1 — Smart Auto Capture
+
+Deteksi multi-frame (3 frame cocok dalam 1,5 detik), toleransi gerak 3,5%, pemilihan frame berdasarkan dukungan batas dan ketajaman, overlay diperhalus, canvas preview digunakan ulang. Foto manual tetap tersedia. Tidak ada migrasi database. Pengujian kamera fisik diperlukan.
+
 # V1.8 — Adaptive Professional Edition
 
 Adaptive OMR dari Free V3.0.1, verifikasi kosong/ganda/meragukan, pilihan foto langsung. Antrean lama dengan jawaban kosong tanpa alasan perlu diperiksa ulang. Database tidak dimigrasikan. Backup sebelum update. Belum diuji di perangkat nyata.
