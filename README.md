@@ -1,3 +1,10 @@
+# V1.7.5 — Photo Availability Hotfix
+Rekap memeriksa blob IndexedDB aktual. Foto dan scan ulang foto lama disembunyikan jika tidak tersedia. Ganti foto & scan tetap tersedia melalui Koreksi ulang. Hapus foto asli kini benar-benar menghapus foto asli meskipun tidak ada foto koreksi. Backup dahulu.
+
+# PakKom LJK Pro V1.7.4 — Smart Rescan
+
+Rekap → Scan ulang atau Koreksi ulang → Scan ulang foto / Ganti foto & scan. Gunakan sensitivitas, rotasi, dan batas PG yang tersedia. Simpan setelah membandingkan hasil. ID, ujian dan identitas dipertahankan. Mode Minimal membutuhkan upload foto. Scan ulang massal belum tersedia. Backup sebelum update.
+
 # V1.7.1 Auto Rotation Fix
 
 Orientasi kotak PG dibandingkan pada dua arah sisi panjang berdasarkan cincin dan tinta nomor. Foto dan koordinat diputar bersama sebelum pembacaan. Jika selisih skor kecil, masuk penyesuaian manual; antrean tidak menyimpan hasil tersebut otomatis. Foto hasil koreksi mengikuti orientasi baru. Ambang heuristik belum divalidasi pada perangkat atau PDF asli.
