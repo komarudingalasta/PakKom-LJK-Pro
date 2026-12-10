@@ -8,8 +8,8 @@ export function installUnifiedUI(){
  const bar=document.createElement('div');bar.id='unifiedNav';nav.append(bar);old.forEach(id=>$(id).hidden=true);
  const locked=()=>old.some(id=>$(id).disabled);
  function go(id){if(locked())return;hub.hidden=true;$(id).click();}
- function show(name,items,note){if(locked())return;hub.replaceChildren();const h=document.createElement('h2');h.textContent=name;hub.append(h);if(note){const p=document.createElement('p');p.textContent=note;hub.append(p);}for(const [label,id] of items){const b=document.createElement('button');b.textContent=label;b.onclick=()=>go(id);hub.append(b);}hub.hidden=false;hub.scrollIntoView({block:'nearest'});}
+ function show(name,items,note){if(locked())return;for(const id of ['batchPage','studentsPage','photoPage','editPage','setup','workspace','recap','result']){const el=$(id);if(el)el.hidden=true;}hub.replaceChildren();const h=document.createElement('h2');h.textContent=name;hub.append(h);if(note){const p=document.createElement('p');p.textContent=note;hub.append(p);}for(const [label,id] of items){const b=document.createElement('button');b.textContent=label;b.onclick=()=>go(id);hub.append(b);}hub.hidden=false;window.scrollTo(0,0);}
  const actions=[['Beranda',()=>show('Beranda',[['Mulai scan','navScan'],['Data siswa','navStudents'],['Ujian','navSetup'],['Rekap','navRecap']])],['Data',()=>show('Data master',[['Siswa','navStudents'],['Ujian dan kunci','navSetup']])],['Scanner',()=>show('Scanner',[['Kota Tangerang','navScan'],['Antrean / PDF','navBatch']],'Smart LJK belum aktif.')],['Cetak',()=>show('Cetak LJK',[],'Empat master tersedia dalam pengembangan. Cetak personal belum aktif.')],['Rekap',()=>go('navRecap')]];
  for(const [label,fn] of actions){const b=document.createElement('button');b.textContent=label;b.onclick=()=>{if(locked())return;fn();for(const x of bar.children)x.classList.toggle('active',x===b);};bar.append(b);}
- for(const id of old)$(id).addEventListener('click',()=>{hub.hidden=true;});
+ for(const id of old)$(id).addEventListener('click',()=>{hub.hidden=true;}); if(!locked())actions[0][1](); bar.firstElementChild.classList.add('active');
 }
