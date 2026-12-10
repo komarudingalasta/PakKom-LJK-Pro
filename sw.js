@@ -1,9 +1,10 @@
-const cacheName = 'pakkom-pro-v221b-opencv410';
+const cacheName = 'pakkom-pro-v221b-opencv410-pdf41038';
 const appFiles = [
   './', './index.html', './scanner/opencv-runtime.mjs', './scanner/document.mjs',
   './scanner/geometry.mjs', './scanner/foundation.mjs', './vendor/opencv.js',
   './scanner/engine.mjs', './scanner/camera.mjs', './scanner/enhancement.mjs',
   './scanner/scan-worker.js', './scanner/template.mjs', './scanner/omr.mjs', './scanner/preview.mjs',
+  './vendor/pdfjs/pdf.min.mjs', './vendor/pdfjs/pdf.worker.min.mjs',
 ];
 const appURLs = new Set(appFiles.map(path => new URL(path, self.registration.scope).href));
 

@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import {spawn} from 'node:child_process';
+import {execFileSync, spawn} from 'node:child_process';
 import {createServer} from 'node:http';
 import {mkdtemp, readFile, rm} from 'node:fs/promises';
 import {tmpdir} from 'node:os';
@@ -8,13 +8,18 @@ import {once} from 'node:events';
 import {setTimeout as delay} from 'node:timers/promises';
 
 const scope = '/PakKom-LJK-Pro/';
+const baselineSHA = '533efafbc086158e30d7cf715bda6953b924fa4b';
+const baselineFiles = new Map(['index.html', 'sw.js'].map(file =>
+  [file, execFileSync('git', ['show', baselineSHA + ':' + file], {maxBuffer: 2 ** 23})]));
+let serveBaseline = true;
 const types = {html: 'text/html', js: 'text/javascript', mjs: 'text/javascript'};
 const server = createServer(async (req, res) => {
   const path = new URL(req.url, 'http://localhost').pathname;
   try {
     if (!path.startsWith(scope) || path.includes('..')) throw new Error('Missing path');
     const name = path.slice(scope.length) || 'index.html';
-    const bytes = await readFile(new URL('../' + name, import.meta.url));
+    const bytes = serveBaseline ? baselineFiles.get(name) : await readFile(new URL('../' + name, import.meta.url));
+    if (!bytes) throw new Error('Missing baseline asset');
     res.writeHead(200, {'Content-Type': types[name.split('.').pop()] || 'application/octet-stream'});
     res.end(bytes);
   } catch {
@@ -26,7 +31,7 @@ await once(server, 'listening');
 const origin = 'http://127.0.0.1:' + server.address().port + scope;
 const profile = await mkdtemp(join(tmpdir(), 'pakkom-browser-'));
 const browser = spawn(process.env.PAKKOM_CHROMIUM || 'chromium', [
-  '--headless', '--no-sandbox', '--disable-dev-shm-usage', '--no-first-run',
+  '--disable-features=BackForwardCache', '--headless', '--no-sandbox', '--disable-dev-shm-usage', '--no-first-run',
   '--use-fake-device-for-media-stream', '--use-fake-ui-for-media-stream',
   '--remote-debugging-port=0', '--user-data-dir=' + profile, 'about:blank',
 ], {stdio: 'ignore'});
@@ -90,6 +95,7 @@ try {
   await send('Network.enable');
   await navigate(origin);
   assert.equal(await evaluate(`(async () => {
+    await navigator.serviceWorker.register('./sw.js');
     await navigator.serviceWorker.ready;
     for (let i = 0; i < 100 && !navigator.serviceWorker.controller; i++) {
       await new Promise(resolve => setTimeout(resolve, 50));
@@ -108,6 +114,26 @@ try {
     });
     return document.title;
   })()`), 'PakKom LJK Scanner Pro');
+  serveBaseline = false;
+  assert.equal(await evaluate(`(async () => {
+    const registration = await navigator.serviceWorker.getRegistration();
+    await registration.update();
+    for (let i = 0; i < 150 && !registration.waiting; i++) {
+      await new Promise(resolve => setTimeout(resolve, 50));
+    }
+    return registration.waiting?.state;
+  })()`), 'installed');
+  await navigate('about:blank');
+  await delay(500);
+  await navigate(origin);
+  assert.equal(await evaluate(`(async () => {
+    for (let i = 0; i < 150; i++) {
+      const names = await caches.keys();
+      if (navigator.serviceWorker.controller && !names.includes('pakkom-pro-v211-hd-capture')) return true;
+      await new Promise(resolve => setTimeout(resolve, 50));
+    }
+    return false;
+  })()`), true);
   assert.deepEqual(await evaluate(`(async () => {
     const camera = await import('./scanner/camera.mjs');
     const stream = await camera.openCamera();
@@ -156,8 +182,39 @@ try {
     return [sum, verdict.status, verdict.canSave, actualWorker, (await photo.original.text()),
       localStorage.getItem('pro-pakkom-last-class')];
   })()`), [100, 'template-uncalibrated', false, 'template-uncalibrated', 'fixture', '9A']);
+  const operators = '0 g 10 10 80 80 re f';
+  const objects = [
+    '<< /Type /Catalog /Pages 2 0 R >>',
+    '<< /Type /Pages /Kids [3 0 R] /Count 1 >>',
+    '<< /Type /Page /Parent 2 0 R /MediaBox [0 0 100 100] /Resources << >> /Contents 4 0 R >>',
+    '<< /Length ' + operators.length + ' >>\nstream\n' + operators + '\nendstream',
+  ];
+  let pdf = '%PDF-1.4\n';
+  const offsets = [];
+  for (const [i, body] of objects.entries()) {
+    offsets.push(pdf.length);
+    pdf += (i + 1) + ' 0 obj\n' + body + '\nendobj\n';
+  }
+  const xref = pdf.length;
+  pdf += 'xref\n0 5\n0000000000 65535 f \n' +
+    offsets.map(offset => String(offset).padStart(10, '0') + ' 00000 n \n').join('') +
+    'trailer\n<< /Size 5 /Root 1 0 R >>\nstartxref\n' + xref + '\n%%EOF\n';
+  assert.deepEqual(await evaluate(`(async () => {
+    const file = new File([${JSON.stringify(pdf)}], 'fixture.pdf', {type: 'application/pdf'});
+    const canvas = await itemImage({file, pdf: true, page: 1});
+    const context = canvas.getContext('2d');
+    const white = context.getImageData(0, 0, 1, 1).data[0];
+    const black = context.getImageData(1200, 1200, 1, 1).data[0];
+    const png = await new Promise(resolve => canvas.toBlob(resolve));
+    const decoded = await itemImage({file: png, pdf: false});
+    try {
+      return [canvas.width, canvas.height, white, black, decoded.width];
+    } finally {
+      decoded.close?.();
+    }
+  })()`), [2400, 2400, 255, 0, 2400]);
   assert.deepEqual(exceptions, []);
-  console.log('Chromium: repository subpath, service worker, cold OpenCV initialization offline, worker, simulated camera and storage fixture passed');
+  console.log('Chromium: repository subpath, V2.1.1 service worker upgrade, cold OpenCV initialization offline, worker, simulated camera, PDF, gallery decoding and storage fixture passed');
 } finally {
   ws?.close();
   browser.kill();

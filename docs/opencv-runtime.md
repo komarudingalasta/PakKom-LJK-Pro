@@ -25,3 +25,16 @@ dan menangani thenable Emscripten yang mengembalikan dirinya sendiri. Worker
 gagal atau timeout akan memberi kesempatan pada inisialisasi di thread utama.
 Custom build belum diukur. Ukuran unduhan, ruang cache, dan waktu inisialisasi
 pada perangkat referensi perlu diukur sebelum memutuskan lingkup build khusus.
+
+## PDF.js lokal
+
+Pemindaian PDF memakai `pdfjs-dist` 4.10.38, versi yang sebelumnya dipakai
+melalui CDN. Modul dan worker berasal dari paket npm versi tersebut dan
+diperiksa dengan skrip hash yang sama. Lisensi paket berada di
+`vendor/pdfjs/LICENSE`. Kedua modul dicache bersama aset aplikasi.
+
+- [Paket npm PDF.js 4.10.38](https://www.npmjs.com/package/pdfjs-dist/v/4.10.38)
+
+Cakupan uji offline mencakup PDF dengan grafis vektor dan decoding PNG.
+Dokumen yang memerlukan font eksternal atau peta karakter khusus masih
+memerlukan verifikasi terpisah.
