@@ -1,0 +1,2 @@
+# Runtime integration (partial)
+Loader expects vendor/opencv.js and any matching WASM assets. Vendor an official pinned OpenCV build, record SHA256 and license, then cache all runtime assets together. No binary is bundled yet. Loader test uses mocked runtime, not actual OpenCV. Do not connect production camera or promote main until synthetic and real image tests pass. Service worker remains unchanged. Rollback branch: backup-v211-before-v22.
