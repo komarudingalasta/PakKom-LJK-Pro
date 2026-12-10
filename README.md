@@ -60,3 +60,15 @@ Verifikasi hanya ganda; arsiran tipis mengikuti ambang sensitivitas. Antrean oto
 - Pengaturan penyimpanan: bersihkan data aman, hapus antrean/PDF, hapus salinan koreksi jika foto bersih dan koordinat tersedia, hitung ulang PG per ujian.
 - Hasil baru menyimpan satu foto bersih (Hemat terkompresi, Lengkap resolusi pemindaian, Minimal tanpa foto); anotasi dibuat saat dibuka. Foto lama tanpa koordinat dipertahankan. Backup dahulu.
 - Belum ada deteksi ulang dari rekap, reset total, atau migrasi otomatis foto lama. Pengujian sintaks saja; uji perangkat diperlukan.
+
+## Preview V2.3 Adaptive OMR
+
+Pengembangan V2.3 ada di branch `v2.3-adaptive-omr`. Pakai server statis
+HTTPS atau localhost untuk menjalankan modul dan cache, lalu uji dengan
+lembar anonim. Pilih **Galeri** atau **Smart Scanner**, periksa overlay
+PG, baca jawaban, dan selesaikan verifikasi sebelum menyimpan. Gunakan
+**Ekspor JSON diagnostik** saat pembacaan perlu diperiksa.
+
+`node --test tests/*.test.mjs` menjalankan regresi sintetis.
+`node scripts/test-browser.mjs` menjalankan tes Chromium dengan kamera
+simulasi. Lihat [status, arsitektur, protokol, dan rollback](docs/DEVELOPMENT_STATUS.md).
