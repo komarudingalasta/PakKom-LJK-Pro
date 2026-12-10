@@ -1,4 +1,4 @@
-name: Scanner foundation tests
+name: Scanner reconstruction tests
 on:
   push:
     branches: ['v2.2-scanner-reconstruction']
@@ -11,5 +11,11 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: node --check scanner/foundation.mjs
+      - run: find scanner scripts tests \( -name '*.mjs' -o -name '*.js' \) -print0 | xargs -0 -n 1 node --check
+      - run: node --check sw.js
+      - run: node scripts/vendor-opencv.mjs
       - run: node --test tests/*.test.mjs
+      - name: Chromium offline and storage tests
+        run: node scripts/test-browser.mjs
+        env:
+          PAKKOM_CHROMIUM: google-chrome
