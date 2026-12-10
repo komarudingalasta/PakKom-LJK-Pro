@@ -6,7 +6,9 @@ function bubbleEvidence(image, bubble) {
     for (let dy = -Math.ceil(radius + 5); dy <= radius + 5; dy++) {
       for (let dx = -Math.ceil(radius + 5); dx <= radius + 5; dx++) {
         const distance = dx * dx + dy * dy;
-        const gray = data[(Math.round(y) + dy) * image.width + Math.round(x) + dx];
+        const px = Math.round(x) + dx, py = Math.round(y) + dy;
+        if (px < 0 || py < 0 || px >= image.width || py >= data.length / image.width) continue;
+        const gray = data[py * image.width + px];
         if (distance <= (radius * .68) ** 2) {
           interior.push(gray);
           sum += gray;
@@ -31,7 +33,15 @@ export function readMarks(image, groups, activeQuestions) {
   if (!Number.isInteger(activeQuestions) || activeQuestions < 1 || activeQuestions > 50) {
     throw new RangeError('Jumlah soal aktif harus 1–50');
   }
-  const accepted = groups.length === 5 && groups.every(group => group.confidence >= .9);
+  const accepted = groups.length === 5 && groups.every((group, gi) =>
+    group.confidence >= .9 && group.rows?.length === 10 &&
+    group.rows.every((row, ri) => row.question === gi * 10 + ri + 1 &&
+      row.bubbles?.length === 4 && row.bubbles.every((b, bi) =>
+        b.choice === 'ABCD'[bi] && Number.isFinite(b.x) && Number.isFinite(b.y) &&
+        Number.isFinite(b.radius) && b.radius > 0 &&
+        b.x - b.radius - 5 >= 0 && b.y - b.radius - 5 >= 0 &&
+        b.x + b.radius + 5 < image.width &&
+        b.y + b.radius + 5 < image.original.length / image.width)));
   if (!accepted) return Array.from({length: activeQuestions}, (_, i) => ({
     question: i + 1, status: 'invalid_geometry', value: '?', confidence: 0, reason: 'Pola bulatan tidak sesuai',
   }));
