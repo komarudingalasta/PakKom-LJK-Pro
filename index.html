@@ -394,5 +394,5 @@ async function commitRescan(){const t=rescanSession;if(!t||t.busy||adjusting||!v
 $('rescanStored').onclick=()=>beginRescan(editing);$('rescanReplace').onclick=()=>$('rescanFile').click();$('rescanFile').onchange=e=>{const f=e.target.files[0];e.target.value='';if(f)beginRescan(editing,f)};$('rescanCancel').onclick=cancelRescan;
 
 examList();refreshDashboard();storageOptions();page(cfg?'scan':'setup');
-import('./scanner/unified-ui.mjs').then(m=>m.installUnifiedUI()).catch(e=>console.warn('Unified UI unavailable',e));
+import('./scanner/unified-ui.mjs').then(async m=>{m.installUnifiedUI();const layout=await import('./scanner/pro-layout.mjs');layout.installProLayout();}).catch(e=>console.warn('Unified UI unavailable',e));
 </script></html>
