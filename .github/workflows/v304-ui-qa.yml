@@ -1,0 +1,61 @@
+name: V304 UI QA
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  qa:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Syntax
+        run: |
+          find scanner -name '*.mjs' -exec node --check {} \;
+          node --check sw.js
+      - name: Install browser
+        run: |
+          npm install --no-save playwright
+          npx playwright install --with-deps chromium
+      - name: UI smoke tests
+        run: |
+          python3 -m http.server 8080 > /tmp/server.log 2>&1 &
+          node --input-type=module <<'JS'
+          import {chromium} from 'playwright';
+          import assert from 'node:assert/strict';
+          const browser=await chromium.launch();
+          let failures=[];
+          for(const width of [360,390,430,768,1024,1280,1440,1920]){
+            const page=await browser.newPage({viewport:{width,height:900}});
+            try {
+              page.on('pageerror',e=>failures.push(width+': '+e.message));
+              await page.goto('http://localhost:8080/',{waitUntil:'domcontentloaded'});
+              await page.locator('#unifiedNav').waitFor({timeout:20000});
+              for(const name of ['Beranda','Data','Scanner','Cetak','Rekap']){
+                await page.locator('#unifiedNav button').filter({hasText:name}).click();
+                assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),name+' overflow');
+                const visible=await page.locator('#setup,#studentsPage,#batchPage,#workspace,#recap,#unifiedHub').evaluateAll(els=>els.filter(e=>!e.hidden&&e.getClientRects().length).length);
+                assert.equal(visible,1,name+' visible pages');
+              }
+              await page.locator('#proSettings').click();
+              await page.getByRole('button',{name:/Backup dan restore/}).click();
+              await page.locator('#proBackupPanel').waitFor();
+              console.log('PASS viewport '+width);
+            } catch(e){failures.push(width+': '+e.message);}
+            finally{await page.close();}
+          }
+          await browser.close();
+          if(failures.length)throw new Error(failures.join('\n'));
+          JS
+      - name: Package tracked source
+        if: always()
+        run: git archive --format=zip --output=PakKom-LJK-Pro-V3.0.4-Professional-UI.zip HEAD
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: V304-source
+          path: PakKom-LJK-Pro-V3.0.4-Professional-UI.zip
