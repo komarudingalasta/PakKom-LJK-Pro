@@ -1,8 +1,8 @@
-const cacheName = 'pakkom-pro-v302-ui-hotfix';
+const cacheName = 'pakkom-pro-v304-layout';
 const oldProductionCache = 'pakkom-pro-v224-physical-boundary-lock';
 const assets = [
   './', './index.html', './scanner/adaptive.mjs', './scanner/omr.mjs',
-  './scanner/camera-validation.mjs', './scanner/unified-ui.mjs', './vendor/pdfjs/pdf.min.mjs',
+  './scanner/camera-validation.mjs', './scanner/unified-ui.mjs', './scanner/pro-layout.mjs', './vendor/pdfjs/pdf.min.mjs',
   './vendor/pdfjs/pdf.worker.min.mjs',
 ];
 const scope = self.registration.scope;
